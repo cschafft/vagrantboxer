@@ -1,0 +1,35 @@
+# ==========================================================
+# Auteur      : Section ALL (adapté par CSR)
+#
+# OS          : Ubuntu 24.04
+# Contenu     : Ce vagrantfile provisionne une VM avec Docker
+#               dams le but de mettre en place un swarm.
+# Date        : 04.07.2025
+# Version     : 1.0
+# ==========================================================
+
+
+# Constantes :
+VM_BOX = "pkr_ubuntu_2404"
+VM_HOSTNAME = "vm-lab-347-local-01"
+VM_NAME = "vm-lab-347-local-01"
+VM_CPUS = 2
+VM_MEMORY = 4096
+
+
+
+Vagrant.configure("2") do |config|
+  
+
+  config.vm.box = VM_BOX  
+  config.vm.network "private_network", ip: "192.168.42.1"
+  config.vm.hostname = VM_HOSTNAME
+
+  config.vm.provider "vmware_desktop" do |vmware|
+    vmware.memory = VM_MEMORY
+    vmware.cpus = VM_CPUS
+    vmware.gui = false
+    vmware.allowlist_verified = true
+    vmware.vmx["displayName"] = VM_NAME
+  end
+end
