@@ -1,0 +1,43 @@
+#cloud-config
+autoinstall:
+  version: 1
+  identity:
+    hostname: ubuntu-server
+    username: packer
+    realname: ubuntu User
+    password: "$6$m3lbKyCJW8xV$pNph/myU..CYM0396ofnFjtHBX0KfR2DoZL4Ekm5cx751Vsif/cx.4u45cAXcKrhROX2JTo4rmqTZpGTzPPoL."
+  keyboard:
+    layout: ch
+    variant: fr
+  locale: fr_CH.UTF-8
+  timezone: Europe/Paris
+  network:
+    version: 2
+    renderer: networkd
+    ethernets:
+      ens33:
+        dhcp4: false
+        addresses:
+          - 192.168.192.10/24
+        gateway4: 192.168.192.2
+        nameservers:
+          addresses: [192.168.192.2]
+  storage:
+    layout:
+      name: lvm
+  ssh:
+    install-server: true
+    allow-pw: true
+  packages:
+    - open-vm-tools
+    - openssh-server
+    - build-essential
+    - curl
+    - wget
+    - dconf-cli
+    - dbus-x11 
+  codecs:
+    install: false
+  drivers:
+    install: false
+  updates: security

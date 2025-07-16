@@ -119,7 +119,7 @@ Todo : La box est un tarball des fichiers
 Une fois la tarball faite, on peut l'ajouter au dépôt local à l'aide de la commande suivante lancée depuis le terminal Windows (CMD)
 
 ```batch
-vagrant box add ubuntu2404 ubuntu-24.04-lab.box --provider=vmware_desktop --force
+vagrant box add ubuntu_24_04 ubuntu_24_04_golden_image.box --provider=vmware_desktop --force
 ```
 
 
@@ -128,4 +128,40 @@ vagrant box add ubuntu2404 ubuntu-24.04-lab.box --provider=vmware_desktop --forc
 // todo
 
 # Tester avec un Vagrantfile
-//todo
+
+```ruby
+# ==========================================================
+# Auteur      : Section ALL (adapté par CSR)
+#
+# OS          : Ubuntu 24.04
+# Contenu     : Ce vagrantfile provisionne une VM avec Docker
+#               dams le but de mettre en place un swarm.
+# Date        : 04.07.2025
+# Version     : 1.0
+# ==========================================================
+
+# Constantes :
+VM_BOX = "ubuntu_24_04"
+VM_HOSTNAME = "vm-lab-347-local-01"
+VM_NAME = "vm-lab-347-local-01"
+VM_CPUS = 2
+VM_MEMORY = 4096
+
+Vagrant.configure("2") do |config|
+  
+
+  config.vm.box = VM_BOX  
+  config.vm.network "private_network", type: "dhcp"
+  config.vm.hostname = VM_HOSTNAME
+
+  config.vm.provider "vmware_desktop" do |vmware|
+    vmware.memory = VM_MEMORY
+    vmware.cpus = VM_CPUS
+    vmware.gui = false
+    vmware.allowlist_verified = true
+    vmware.vmx["displayName"] = VM_NAME
+  end
+end
+
+
+```
