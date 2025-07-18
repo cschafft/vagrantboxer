@@ -30,7 +30,7 @@ source "vmware-iso" "goldenimage" {
   communicator        = "ssh"
   ssh_username        = local.username
   ssh_password        = local.password
-  ssh_timeout         = "30m"
+  ssh_timeout         = "60m"
   ssh_host            = "192.168.192.10"
 
   output_directory    = "template"

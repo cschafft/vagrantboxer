@@ -1,3 +1,12 @@
+# Installation de Packer
+
+1. Telecharger le binaire Windows à partir de https://developer.hashicorp.com/packer/install (version actuelle : 1.13.1)
+2. Extraire le binaire vers un dossier de votre machine (par exemple : C:\program files\packer)
+3. Ajouter ce dossier au PATH Windows.
+   
+
+Attention, pour créer les images de références, je configure une IP statique dans le NAT (19.168.192.10). Il faut impérativement que ce subnet (et la passerelle 192.168.192.2) soit configuré dans vmware pour l'inferface vmnet8
+
 # Objectifs
 
 1. Créer une VM

@@ -9,8 +9,10 @@ DBUS_ADDR="unix:path=/run/user/1000/bus"
 SU_CMD="sudo -u $USER DBUS_SESSION_BUS_ADDRESS=$DBUS_ADDR"
 
 # Fond d'écran
-sudo mv /tmp/wallpaper.png /usr/share/backgrounds/custom/wallpaper.png
-$SU_CMD gsettings set org.gnome.desktop.background picture-uri "file:///usr/share/backgrounds/custom/wallpaper.png"
+
+
+#sudo mv /tmp/wallpaper.png /usr/share/backgrounds/custom/wallpaper.png
+#$SU_CMD gsettings set org.gnome.desktop.background picture-uri "file:///usr/share/backgrounds/custom/wallpaper.png"
 
 # Raccourci F1 => Terminal
 $SU_CMD gsettings set org.gnome.settings-daemon.plugins.media-keys custom-keybindings "['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/f1/']"

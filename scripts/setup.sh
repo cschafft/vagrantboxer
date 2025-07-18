@@ -1,21 +1,30 @@
 #!/bin/bash
 set -euxo pipefail
 
-echo "[INFO] Mise à jour des dépôts"
-sudo apt-get update -y
-sudo apt-get upgrade -y
-
 echo "[INFO] Installation des paquets desktop et outils VMware"
-sudo apt-get install -y \
-    ubuntu-desktop-minimal \
-    open-vm-tools \
-    open-vm-tools-desktop \
-    dconf-cli \
-    dbus-x11 \
-    network-manager
-
-
-
+sudo apt install -y --no-install-recommends \
+   ubuntu-desktop-minimal \
+   dbus-x11 \
+   network-manager \
+   open-vm-tools \
+   open-vm-tools-desktop
+#sudo apt install -y --no-install-recommends \
+#  gnome-shell \
+#  gnome-session \
+#  gdm3 \
+#  gnome-terminal \
+#  gnome-control-center \
+#  gnome-settings-daemon \
+#  mutter \
+#  nautilus \
+#  adwaita-icon-theme \
+#  gnome-backgrounds \
+#  network-manager \
+#  dbus-x11 \
+#  xdg-user-dirs \
+#  gnome-tweaks \
+#  open-vm-tools \
+#  open-vm-tools-desktop
 
 echo "[INFO] Ajout de l'utilisateur Vagrant"
 sudo useradd -m -s /bin/bash vagrant
@@ -27,19 +36,12 @@ sudo chown -R vagrant:vagrant /home/vagrant/.ssh
 sudo chmod 700 /home/vagrant/.ssh
 sudo chmod 600 /home/vagrant/.ssh/authorized_keys
 
-sudo mv /tmp/wallpaper.png /usr/share/backgrounds/custom/wallpaper.png
-sudo -u packer DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/1000/bus" \
-  gsettings set org.gnome.desktop.background picture-uri "file:///usr/share/backgrounds/custom/wallpaper.png"
-
-
 
 echo "[INFO] Activation de NetworkManager"
 sudo systemctl enable NetworkManager
 sudo systemctl start NetworkManager
 
-echo "[INFO] Planification d’un redémarrage dans 20 secondes"
-#{ sleep 20; sudo reboot; } & 
-
+sudo bash -c 'rm -f /etc/netplan/*.yaml'
 
 echo "[INFO] Écriture propre du fichier Netplan pour NetworkManager"
 sudo bash -c 'cat > /etc/netplan/01-netcfg.yaml <<EOF

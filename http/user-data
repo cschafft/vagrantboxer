@@ -28,14 +28,7 @@ autoinstall:
   ssh:
     install-server: true
     allow-pw: true
-  packages:
-    - open-vm-tools
-    - openssh-server
-    - build-essential
-    - curl
-    - wget
-    - dconf-cli
-    - dbus-x11 
+    
   codecs:
     install: false
   drivers:
