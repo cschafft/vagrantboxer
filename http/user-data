@@ -3,9 +3,9 @@ autoinstall:
   version: 1
   identity:
     hostname: ubuntu-server
-    username: packer
-    realname: ubuntu User
-    password: "$6$m3lbKyCJW8xV$pNph/myU..CYM0396ofnFjtHBX0KfR2DoZL4Ekm5cx751Vsif/cx.4u45cAXcKrhROX2JTo4rmqTZpGTzPPoL."
+    username: lab
+    realname: ETML Student (lab)
+    password: "$6$3NcbmZiwrt3ZV5v$gpci4eDI15DoSBuso8yMVXvm6Jzt/QgRa64j/3EuaCB.pHy/zFFD6Z/By7SJ4rLsKKbq89O6rLlG6SsbkmsVo/"
   keyboard:
     layout: ch
     variant: fr

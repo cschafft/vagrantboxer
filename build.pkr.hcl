@@ -3,13 +3,10 @@ build {
 
   provisioner "shell" {
     inline = [
-      "echo '${local.password}' | sudo -S bash -c \"echo 'packer ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/packer-temp\"",
-      "echo '${local.password}' | sudo -S chmod 440 /etc/sudoers.d/packer-temp"
+      "echo '${local.password}' | sudo -S bash -c \"echo 'lab ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/lab-temp\"",
+      "echo '${local.password}' | sudo -S chmod 440 /etc/sudoers.d/lab-temp"
     ]
-  }
-
-
-  
+  }  
 
   provisioner "file" {
     source      = "http/wallpaper.png"
@@ -26,8 +23,6 @@ build {
     destination = "/tmp/starship.toml"
   }
   
-
-
   provisioner "file" {
     source      = "http/fonts"
     destination = "/tmp/fonts"
@@ -45,16 +40,29 @@ build {
   provisioner "shell" {
     script = "scripts/install_zsh.sh"
   }
+  
+
 
   provisioner "shell" {
     script = "scripts/setup.sh"
     expect_disconnect = true
   }
-
+  
+  provisioner "file" {
+    source      = "http/base-prototype.dconf"
+    destination = "/tmp/base-prototype.dconf"
+  }
+  
+  
+  
+  
+  provisioner "shell" {
+    script = "scripts/customize.sh"
+  }
 
   provisioner "shell" {
     inline = [
-      "sudo rm -f /etc/sudoers.d/packer-temp"
+      "sudo rm -f /etc/sudoers.d/lab-temp"
     ]
   }
   

@@ -8,23 +8,6 @@ sudo apt install -y --no-install-recommends \
    network-manager \
    open-vm-tools \
    open-vm-tools-desktop
-#sudo apt install -y --no-install-recommends \
-#  gnome-shell \
-#  gnome-session \
-#  gdm3 \
-#  gnome-terminal \
-#  gnome-control-center \
-#  gnome-settings-daemon \
-#  mutter \
-#  nautilus \
-#  adwaita-icon-theme \
-#  gnome-backgrounds \
-#  network-manager \
-#  dbus-x11 \
-#  xdg-user-dirs \
-#  gnome-tweaks \
-#  open-vm-tools \
-#  open-vm-tools-desktop
 
 echo "[INFO] Ajout de l'utilisateur Vagrant"
 sudo useradd -m -s /bin/bash vagrant

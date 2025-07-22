@@ -6,8 +6,8 @@ locals {
   vm_disk_size   = 20480
   name           = "vm-ubuntuserver24_04"
   headless       = false
-  username       = "packer"
-  password       = "MotDePasse"
+  username       = "lab"
+  password       = ".etml-"
   vm_hw_version  = "21" // VMware Workstation 17 / ESXi 8.x
   box_name       = "pkr_ubuntu_2404"
   box_file       = "${local.name}.box"

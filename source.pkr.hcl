@@ -23,8 +23,9 @@ source "vmware-iso" "goldenimage" {
 
   http_directory      = "http"
   boot_command        = [
-    "e<wait><down><down><down><end> autoinstall 'ds=nocloud;s=http://{{ .HTTPIP }}:{{ .HTTPPort }}/'<F10>"
+    "e<wait><down><down><down><end> ipv6.disable=1 autoinstall 'ds=nocloud;s=http://{{ .HTTPIP }}:{{ .HTTPPort }}/'<F10>"
   ]
+
   boot_wait           = "10s"
 
   communicator        = "ssh"

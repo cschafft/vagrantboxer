@@ -1,11 +1,6 @@
 #!/bin/bash
 set -eux
 
-# 1. Créer le compte lab si nécessaire et le rendre sudoer
-id lab &>/dev/null || sudo useradd -m -s /usr/bin/zsh lab
-echo 'lab:123456' | sudo chpasswd
-sudo usermod -aG sudo lab
-
 # 2. Installer les paquets nécessaires
 sudo apt update --fix-missing
 sudo apt-get install -y zsh zsh-autosuggestions zsh-syntax-highlighting git curl
