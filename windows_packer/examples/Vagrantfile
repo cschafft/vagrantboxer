@@ -1,0 +1,59 @@
+# Vagrantfile — Windows Server 2025 (VMware Desktop)
+Vagrant.configure("2") do |config|
+  # ---- Box ---------------------------------------------------------------
+  # Nom local enregistré via: vagrant box add winsrv2025 winsrv2025.box --provider vmware_desktop
+  config.vm.box = ENV.fetch("BOX_NAME", "winsrv2025")
+
+  # ---- Communicator: WinRM over HTTPS (conforme à ton Autounattend) -----
+  config.vm.communicator = "winrm"
+  config.winrm.transport = :ssl
+  config.winrm.port = 5986
+  config.winrm.ssl_peer_verification = false
+  config.winrm.username = ENV.fetch("WINRM_USER", "Administrator")
+  config.winrm.password = ENV.fetch("WINRM_PASS", "packer")
+  # Un peu plus tolérant au 1er boot
+  config.winrm.retry_limit = 20
+  config.winrm.retry_delay = 10
+
+  # ---- Provider: VMware Desktop (Workstation/Fusion) ---------------------
+  config.vm.provider :vmware_desktop do |v|
+    v.gui    = false
+    v.cpus   = Integer(ENV.fetch("VM_CPU", 2))
+    v.memory = Integer(ENV.fetch("VM_RAM", 4096))
+    # Network: laisse NAT par défaut; pour bridged:
+    # v.vmx["ethernet0.connectionType"] = "bridged"
+  end
+
+  # ---- Réseau (optionnel) -----------------------------------------------
+  # NAT par défaut suffit pour la plupart des cas. Exemple host-only:
+  # config.vm.network "private_network", type: "dhcp"
+
+  # ---- Synced folder (HGFS via VMware Tools) -----------------------------
+  # Vagrant mappe déjà /vagrant -> C:\vagrant. Rien à ajouter ici.
+  # Pour désactiver:
+  # config.vm.synced_folder ".", "/vagrant", disabled: true
+
+  # ---- Provision: Rearm à l'usage élève (1 seule fois) ------------------
+  # Place rearm-once.ps1 à côté du Vagrantfile, ou ajuste le chemin source.
+  config.vm.provision "file",
+    source:      ENV.fetch("REARM_SCRIPT", "rearm-once.ps1"),
+    destination: "C:\\Windows\\Temp\\rearm-once.ps1"
+
+  config.vm.provision "shell",
+    inline: 'powershell -ExecutionPolicy Bypass -File C:\\Windows\\Temp\\rearm-once.ps1',
+    privileged: true
+
+  # Reboot après rearm si le plugin est installé
+  if Vagrant.has_plugin?("vagrant-reload")
+    config.vm.provision :reload
+  else
+    # Fallback simple: redémarre une fois
+    config.vm.provision "shell", inline: "shutdown /r /t 0 /f", run: "once"
+  end
+
+  # ---- (Optionnel) Fallback HTTP si besoin de debug WinRM ----------------
+  # Pour passer temporairement en HTTP 5985, décommente:
+  # config.winrm.transport = :plaintext
+  # config.winrm.port = 5985
+  # config.winrm.ssl_peer_verification = true
+end

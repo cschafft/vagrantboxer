@@ -1,7 +1,7 @@
 // Constantes
 locals {
-  iso_url        = "https://releases.ubuntu.com/24.04/ubuntu-24.04.2-live-server-amd64.iso"
-  iso_checksum   = "sha256:d6dab0c3a657988501b4bd76f1297c053df710e06e0c3aece60dead24f270b4d"
+  iso_url        = "https://old-releases.ubuntu.com/releases/24.04.2/ubuntu-24.04.2-live-server-arm64.iso"
+  iso_checksum   = "sha256:9fd122eedff09dc57d66e1c29acb8d7a207e2a877e762bdf30d2c913f95f03a4"
   vm_memory      = 4096
   vm_disk_size   = 20480
   name           = "vm-ubuntuserver24_04"
